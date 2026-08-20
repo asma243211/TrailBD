@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="TrailBD - Explore trekking trails in Bangladesh with live maps, GPS tracking, and weather forecasts">
+  <meta name="theme-color" content="#12372A">
+  <title>TrailBD - Explore the hills. Follow the trail. Stay prepared.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin=""/>
+  <link rel="stylesheet" href="./css/style.css">
+  <link rel="stylesheet" href="./css/responsive.css">
+  <link rel="icon" type="image/svg+xml" href="./assets/icons/favicon.svg">
+  <meta property="og:title" content="TrailBD - Explore Bangladesh Trekking Trails">
+  <meta property="og:description" content="Discover hidden hills, forests and mountain trails with live maps and weather forecasts.">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+  <div id="app">
+    <header class="header" role="banner">
+      <nav class="nav container" aria-label="Main navigation">
+        <a href="#" class="nav__logo" aria-label="TrailBD Home">
+          <svg class="nav__logo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M2 20v-8a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v8"/>
+            <path d="M8 12l4-8 4 8"/>
+            <path d="M12 4v16"/>
+          </svg>
+          <span class="nav__logo-text">TrailBD</span>
+        </a>
+
+        <div class="nav__menu" id="navMenu">
+          <ul class="nav__list" role="menubar">
+            <li role="none"><a href="#home" class="nav__link" role="menuitem" data-section="home">Home</a></li>
+            <li role="none"><a href="#explore" class="nav__link" role="menuitem" data-section="explore">Explore Trails</a></li>
+            <li role="none"><a href="#map" class="nav__link" role="menuitem" data-section="map">Live Map</a></li>
+            <li role="none"><a href="#weather" class="nav__link" role="menuitem" data-section="weather">Weather</a></li>
+            <li role="none"><a href="#safety" class="nav__link" role="menuitem" data-section="safety">Safety</a></li>
+          </ul>
+        </div>
+
+        <div class="nav__actions">
+          <button class="btn btn--ghost nav__btn" id="myLocationBtn" aria-label="Use my location">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <circle cx="12" cy="12" r="3"/>
+              <path d="M12 2v2M12 20v2M2 12h2M20 12h2"/>
+            </svg>
+            <span class="nav__btn-text">My Location</span>
+          </button>
+          <button class="btn btn--ghost nav__btn" id="darkModeToggle" aria-label="Toggle dark mode" aria-pressed="false">
+            <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <circle cx="12" cy="12" r="5"/>
+              <path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/>
+            </svg>
+            <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+            </svg>
+          </button>
+          <button class="nav__hamburger" id="hamburgerBtn" aria-label="Toggle menu" aria-expanded="false" aria-controls="navMenu">
+            <span class="hamburger__line" aria-hidden="true"></span>
+            <span class="hamburger__line" aria-hidden="true"></span>
+            <span class="hamburger__line" aria-hidden="true"></span>
+          </button>
+        </div>
+      </nav>
+    </header>
+
+    <main id="mainContent">
+      <section id="home" class="hero" aria-labelledby="heroTitle">
+        <div class="hero__background" aria-hidden="true">
+          <div class="hero__bg-image" style="background-image: url('https://images.unsplash.com/photo-1506929562872-bb421503ef21?w=1920&q=80')"></div>
+          <div class="hero__overlay"></div>
+        </div>
+        <div class="hero__content container">
+          <div class="hero__badge" aria-label="Live data status">
+            <span class="badge__dot" aria-hidden="true"></span>
+            LIVE TRAIL DATA
+            <span class="badge__items">Map • GPS • Weather</span>
+          </div>
+          <h1 id="heroTitle" class="hero__title">Find Your Next Trail in Bangladesh</h1>
+          <p class="hero__subtitle">Explore hidden hills, forests and mountain trails with live maps and weather forecasts.</p>
+          <div class="hero__actions">
+            <a href="#explore" class="btn btn--primary btn--lg">Explore Trails</a>
+            <button class="btn btn--secondary btn--lg" id="heroLocationBtn">Use My Location</button>
+          </div>
+          <div class="hero__search" role="search" aria-label="Search trails">
+            <label for="heroSearch" class="visually-hidden">Search trekking destination</label>
+            <svg class="hero__search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"/>
+              <path d="M21 21l-4.35-4.35"/>
+            </svg>
+            <input type="search" id="heroSearch" class="hero__search-input" placeholder="Search a trekking destination..." autocomplete="off" aria-describedby="searchHint">
+            <span id="searchHint" class="visually-hidden">Type a trail name like Keokradong, Boga Lake, or Sajek Valley</span>
+          </div>
+        </div>
+        <div class="hero__scroll" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 5v14M19 12l-7 7-7-7"/>
+          </svg>
+        </div>
+      </section>
+
+      <section id="explore" class="section section--explore" aria-labelledby="exploreTitle">
+        <div class="container">
+          <header class="section__header">
+            <h2 id="exploreTitle" class="section__title">Explore Bangladesh</h2>
+            <p class="section__subtitle">Discover trekking destinations across the Chittagong Hill Tracts and Sylhet region</p>
+          </header>
+
+          <div class="filters" role="group" aria-label="Trail filters">
+            <div class="filters__search">
+              <label for="trailSearch" class="visually-hidden">Search trails</label>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+              <input type="search" id="trailSearch" placeholder="Search trails..." aria-describedby="trailSearchHint">
+              <span id="trailSearchHint" class="visually-hidden">Filter trails by name, district, or keyword</span>
+            </div>
+            <div class="filters__selects">
+              <div class="filter-group">
+                <label for="regionFilter" class="filter-group__label">Region</label>
+                <select id="regionFilter" class="filter-group__select" aria-label="Filter by region">
+                  <option value="">All Regions</option>
+                  <option value="Bandarban">Bandarban</option>
+                  <option value="Rangamati">Rangamati</option>
+                  <option value="Khagrachari">Khagrachari</option>
+                  <option value="Sylhet">Sylhet</option>
+                  <option value="Moulvibazar">Moulvibazar</option>
+                </select>
+              </div>
+              <div class="filter-group">
+                <label for="difficultyFilter" class="filter-group__label">Difficulty</label>
+                <select id="difficultyFilter" class="filter-group__select" aria-label="Filter by difficulty">
+                  <option value="">All Difficulties</option>
+                  <option value="Easy">Easy</option>
+                  <option value="Moderate">Moderate</option>
+                  <option value="Hard">Hard</option>
+                  <option value="Extreme">Extreme</option>
+                </select>
+              </div>
+              <div class="filter-group">
+                <label for="distanceFilter" class="filter-group__label">Distance</label>
+                <select id="distanceFilter" class="filter-group__select" aria-label="Filter by distance">
+                  <option value="">All Distances</option>
+                  <option value="0-5">Under 5 km</option>
+                  <option value="5-10">5–10 km</option>
+                  <option value="10-20">10–20 km</option>
+                  <option value="20+">20+ km</option>
+                </select>
+              </div>
+              <div class="filter-group">
+                <label for="seasonFilter" class="filter-group__label">Best Season</label>
+                <select id="seasonFilter" class="filter-group__select" aria-label="Filter by best season">
+                  <option value="">All Seasons</option>
+                  <option value="Year-round">Year-round</option>
+                  <option value="Nov-Mar">November–March</option>
+                  <option value="Oct-Apr">October–April</option>
+                  <option value="Jun-Oct">June–October</option>
+                </select>
+              </div>
+              <button class="btn btn--ghost filters__clear" id="clearFiltersBtn" aria-label="Clear all filters">Clear</button>
+            </div>
+          </div>
+
+          <div class="trails-grid" id="trailsGrid" role="list" aria-label="Trekking trails">
+          </div>
+
+          <div class="loading" id="trailsLoading" role="status" aria-live="polite" hidden>
+            <div class="spinner" aria-hidden="true"></div>
+            <p>Loading trails...</p>
+          </div>
+
+          <div class="empty-state" id="emptyState" hidden>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+            <h3>No trails found</h3>
+            <p>Try adjusting your filters or search terms</p>
+            <button class="btn btn--primary" id="resetFiltersBtn">Reset Filters</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="map" class="section section--map" aria-labelledby="mapTitle">
+        <div class="container-fluid">
+          <header class="section__header section__header--map">
+            <h2 id="mapTitle" class="section__title">Live Trekking Map</h2>
+            <p class="section__subtitle">Interactive map with trail routes, landmarks, and live GPS tracking</p>
+            <div class="map__controls">
+              <select id="mapTrailSelect" class="map__select" aria-label="Select trail for map">
+                <option value="">Select a trail to view on map</option>
+              </select>
+              <div class="map__btn-group">
+                <button class="btn btn--primary" id="startTrackingBtn" disabled>Start Tracking</button>
+                <button class="btn btn--secondary" id="stopTrackingBtn" disabled hidden>Stop Tracking</button>
+                <button class="btn btn--ghost" id="centerMapBtn">Center Map</button>
+              </div>
+            </div>
+          </header>
+
+          <div class="map__container">
+            <div id="map" class="map" role="application" aria-label="Interactive trekking map"></div>
+            <div class="map__legend" id="mapLegend" aria-label="Map legend">
+              <h3>Legend</h3>
+              <ul class="legend__list">
+                <li><span class="legend__marker legend__marker--start" aria-hidden="true"></span> Trail Start</li>
+                <li><span class="legend__marker legend__marker--destination" aria-hidden="true"></span> Destination</li>
+                <li><span class="legend__marker legend__marker--waterfall" aria-hidden="true"></span> Waterfall</li>
+                <li><span class="legend__marker legend__marker--lake" aria-hidden="true"></span> Lake</li>
+                <li><span class="legend__marker legend__marker--viewpoint" aria-hidden="true"></span> Viewpoint</li>
+                <li><span class="legend__marker legend__marker--village" aria-hidden="true"></span> Village</li>
+                <li><span class="legend__marker legend__marker--rest" aria-hidden="true"></span> Rest Point</li>
+                <li><span class="legend__marker legend__marker--danger" aria-hidden="true"></span> Danger Area</li>
+                <li><span class="legend__marker legend__marker--user" aria-hidden="true"></span> Your Location</li>
+                <li><span class="legend__marker legend__marker--trail" aria-hidden="true"></span> Trail Route</li>
+              </ul>
+            </div>
+            <div class="map__info" id="mapInfo" aria-live="polite">
+              <div class="map__info-item">
+                <span class="map__info-label">Selected Trail</span>
+                <span class="map__info-value" id="selectedTrailName">None</span>
+              </div>
+              <div class="map__info-item">
+                <span class="map__info-label">Distance</span>
+                <span class="map__info-value" id="selectedTrailDistance">—</span>
+              </div>
+              <div class="map__info-item">
+                <span class="map__info-label">Difficulty</span>
+                <span class="map__info-value" id="selectedTrailDifficulty">—</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="gps-panel" id="gpsPanel" hidden aria-live="polite" aria-label="GPS tracking information">
+            <div class="gps-panel__header">
+              <h3>LIVE GPS TRACKING</h3>
+              <button class="btn btn--icon" id="closeGpsBtn" aria-label="Close GPS panel">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
+              </button>
+            </div>
+            <div class="gps-panel__coords">
+              <div class="coord">
+                <span class="coord__label">Latitude</span>
+                <span class="coord__value" id="gpsLat">—</span>
+              </div>
+              <div class="coord">
+                <span class="coord__label">Longitude</span>
+                <span class="coord__value" id="gpsLon">—</span>
+              </div>
+              <div class="coord">
+                <span class="coord__label">Accuracy</span>
+                <span class="coord__value" id="gpsAccuracy">—</span>
+              </div>
+            </div>
+            <div class="gps-panel__stats" id="gpsStats" hidden>
+              <h4>Tracking Stats</h4>
+              <div class="stats-grid">
+                <div class="stat">
+                  <span class="stat__value" id="statDistance">0.00 km</span>
+                  <span class="stat__label">Distance</span>
+                </div>
+                <div class="stat">
+                  <span class="stat__value" id="statTime">0 min</span>
+                  <span class="stat__label">Time</span>
+                </div>
+                <div class="stat">
+                  <span class="stat__value" id="statSpeed">0 km/h</span>
+                  <span class="stat__label">Current Speed</span>
+                </div>
+                <div class="stat">
+                  <span class="stat__value" id="statAvgSpeed">0 km/h</span>
+                  <span class="stat__label">Avg Speed</span>
+                </div>
+              </div>
+            </div>
+            <div class="gps-panel__progress" id="trailProgress" hidden>
+              <h4>Trail Progress (Approximate)</h4>
+              <div class="progress-bar" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100" aria-label="Trail completion percentage">
+                <div class="progress-bar__fill" id="progressFill" style="width: 0%"></div>
+              </div>
+              <div class="progress__labels">
+                <span id="progressCurrent">0 km</span>
+                <span id="progressTotal">0 km</span>
+                <span id="progressPercent">0%</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="weather" class="section section--weather" aria-labelledby="weatherTitle">
+        <div class="container">
+          <header class="section__header">
+            <h2 id="weatherTitle" class="section__title">Trail Weather</h2>
+            <p class="section__subtitle">Current conditions, hourly forecast, and 7-day outlook for your selected trail</p>
+          </header>
+
+          <div class="weather__selector">
+            <label for="weatherTrailSelect" class="visually-hidden">Select trail for weather</label>
+            <select id="weatherTrailSelect" class="weather__select" aria-label="Select trail to view weather">
+              <option value="">Select a trail</option>
+            </select>
+            <button class="btn btn--ghost" id="myWeatherBtn">Weather Near Me</button>
+          </div>
+
+          <div class="weather__content" id="weatherContent">
+            <div class="loading" role="status" aria-live="polite">
+              <div class="spinner" aria-hidden="true"></div>
+              <p>Loading weather data...</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="safety" class="section section--safety" aria-labelledby="safetyTitle">
+        <div class="container">
+          <header class="section__header">
+            <h2 id="safetyTitle" class="section__title">Trekking Safety</h2>
+            <p class="section__subtitle">Essential guidelines for a safe and responsible trekking experience in Bangladesh</p>
+          </header>
+
+          <div class="safety__grid">
+            <article class="safety__card">
+              <div class="safety__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+              </div>
+              <h3>Check Weather First</h3>
+              <p>Always review current conditions and forecasts before departure. Mountain weather changes rapidly.</p>
+            </article>
+            <article class="safety__card">
+              <div class="safety__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
+              </div>
+              <h3>Carry Enough Water</h3>
+              <p>Bring at least 2-3 liters per person. Natural water sources may not be safe to drink without treatment.</p>
+            </article>
+            <article class="safety__card">
+              <div class="safety__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="2"/><path d="M12 6v12M6 12h12"/></svg>
+              </div>
+              <h3>First-Aid Supplies</h3>
+              <p>Carry a basic kit: bandages, antiseptic, pain relievers, blister treatment, and personal medications.</p>
+            </article>
+            <article class="safety__card">
+              <div class="safety__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18v-6"/></svg>
+              </div>
+              <h3>Phone Charged</h3>
+              <p>Keep your phone charged with power bank. Enable location sharing with a trusted contact.</p>
+            </article>
+            <article class="safety__card">
+              <div class="safety__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+              </div>
+              <h3>Share Your Route</h3>
+              <p>Inform someone about your planned route, expected return time, and emergency contacts.</p>
+            </article>
+            <article class="safety__card">
+              <div class="safety__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
+              </div>
+              <h3>Trek in Groups</h3>
+              <p>Avoid trekking alone in unfamiliar areas. Hire local guides for remote or difficult trails.</p>
+            </article>
+            <article class="safety__card">
+              <div class="safety__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg>
+              </div>
+              <h3>Respect Communities</h3>
+              <p>Seek permission before entering private or tribal land. Respect local customs and traditions.</p>
+            </article>
+            <article class="safety__card">
+              <div class="safety__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 11 12 2 21 11"/><path d="M3 11v10a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V11"/></svg>
+              </div>
+              <h3>Leave No Trace</h3>
+              <p>Pack out all trash. Stay on marked trails. Don't disturb wildlife or vegetation.</p>
+            </article>
+            <article class="safety__card">
+              <div class="safety__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 11V6a2 2 0 0 0-2-2v0a2 2 0 0 0-2 2v0"/><path d="M14 11V6a2 2 0 0 0-2-2v0a2 2 0 0 0-2 2v0"/><path d="M10 11V6a2 2 0 0 0-2-2v0a2 2 0 0 0-2 2v0"/><path d="M6 11v10a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2v-3"/></svg>
+              </div>
+              <h3>Follow Restrictions</h3>
+              <p>Observe local regulations, permit requirements, and restricted area boundaries.</p>
+            </article>
+            <article class="safety__card">
+              <div class="safety__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2"/></svg>
+              </div>
+              <h3>Don't Rely Solely on GPS</h3>
+              <p>Carry physical maps and compass. Batteries die, signals fail. Know basic navigation skills.</p>
+            </article>
+          </div>
+
+          <div class="disclaimer" role="contentinfo">
+            <h3>Important Disclaimer</h3>
+            <p>TrailBD is a planning and navigation aid. GPS accuracy, weather forecasts, and trail information can change. Always follow local authorities, guides, and current trail conditions. This website does not guarantee trail safety or accessibility.</p>
+          </div>
+
+          <div class="emergency" role="contentinfo">
+            <h3>Emergency</h3>
+            <p>Contact local emergency services or a trusted local guide. In Bangladesh, dial <strong>999</strong> for national emergency services.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="command-center" class="section section--command" aria-labelledby="commandTitle" hidden>
+        <div class="container-fluid">
+          <header class="section__header">
+            <h2 id="commandTitle" class="section__title">Trail Command Center</h2>
+            <p class="section__subtitle">Real-time map, weather, and trail data for your active trek</p>
+          </header>
+          <div class="command__grid">
+            <div class="command__map">
+              <div id="commandMap" class="map" role="application" aria-label="Command center map"></div>
+            </div>
+            <div class="command__panel">
+              <div class="command__trail" id="commandTrailInfo">
+              </div>
+              <div class="command__weather" id="commandWeather">
+              </div>
+              <div class="command__actions">
+                <button class="btn btn--primary btn--block" id="cmdStartTracking">Start Tracking</button>
+                <button class="btn btn--secondary btn--block" id="cmdGetLocation">Get My Location</button>
+                <button class="btn btn--ghost btn--block" id="cmdBackTrails">Back to Trails</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="favorites" class="section section--favorites" aria-labelledby="favoritesTitle" hidden>
+        <div class="container">
+          <header class="section__header">
+            <h2 id="favoritesTitle" class="section__title">My Saved Trails</h2>
+            <p class="section__subtitle">Your favorite trekking destinations for quick access</p>
+          </header>
+          <div class="trails-grid" id="favoritesGrid" role="list" aria-label="Favorite trails"></div>
+          <div class="empty-state" id="favoritesEmpty" hidden>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+            <h3>No saved trails yet</h3>
+            <p>Click the heart icon on any trail card to save it here</p>
+            <a href="#explore" class="btn btn--primary">Explore Trails</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer" role="contentinfo">
+      <div class="container">
+        <div class="footer__grid">
+          <div class="footer__brand">
+            <a href="#" class="footer__logo">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M2 20v-8a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v8"/>
+                <path d="M8 12l4-8 4 8"/>
+                <path d="M12 4v16"/>
+              </svg>
+              <span>TrailBD</span>
+            </a>
+            <p class="footer__tagline">Explore the hills. Follow the trail. Stay prepared.</p>
+          </div>
+          <nav class="footer__nav" aria-label="Footer navigation">
+            <h4>Navigation</h4>
+            <ul>
+              <li><a href="#home">Home</a></li>
+              <li><a href="#explore">Explore Trails</a></li>
+              <li><a href="#map">Live Map</a></li>
+              <li><a href="#weather">Weather</a></li>
+              <li><a href="#safety">Safety</a></li>
+            </ul>
+          </nav>
+          <div class="footer__info">
+            <h4>Data Sources</h4>
+            <ul>
+              <li><a href="https://openstreetmap.org" target="_blank" rel="noopener">OpenStreetMap</a></li>
+              <li><a href="https://open-meteo.com" target="_blank" rel="noopener">Open-Meteo</a></li>
+              <li><a href="https://leafletjs.com" target="_blank" rel="noopener">Leaflet.js</a></li>
+            </ul>
+          </div>
+          <div class="footer__info">
+            <h4>Legal</h4>
+            <ul>
+              <li><a href="#disclaimer">Disclaimer</a></li>
+              <li><a href="#privacy">Privacy</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="footer__bottom">
+          <p>&copy; 2025 TrailBD. All rights reserved. Built for trekkers in Bangladesh.</p>
+          <p class="footer__attribution">Map data &copy; <a href="https://openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a>. Weather data by <a href="https://open-meteo.com" target="_blank" rel="noopener">Open-Meteo</a>.</p>
+        </div>
+      </div>
+    </footer>
+
+    <div class="toast-container" id="toastContainer" aria-live="polite" aria-label="Notifications"></div>
+
+    <dialog id="trailModal" class="modal" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal__overlay" tabindex="-1"></div>
+      <div class="modal__content" role="document">
+        <button class="modal__close" aria-label="Close trail details">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
+        </button>
+        <div class="modal__header">
+          <div class="modal__image" id="modalImage" aria-hidden="true"></div>
+          <div class="modal__meta">
+            <h2 id="modalTitle" class="modal__title"></h2>
+            <p class="modal__location" id="modalLocation"></p>
+            <div class="modal__badges" id="modalBadges"></div>
+          </div>
+        </div>
+        <div class="modal__body">
+          <div class="modal__section">
+            <h3>About This Trail</h3>
+            <p id="modalDescription"></p>
+          </div>
+          <div class="modal__section">
+            <h3>Highlights</h3>
+            <ul id="modalHighlights" class="highlights-list"></ul>
+          </div>
+          <div class="modal__section">
+            <h3>Safety Tips</h3>
+            <ul id="modalSafety" class="highlights-list"></ul>
+          </div>
+          <div class="modal__section">
+            <h3>Weather</h3>
+            <div id="modalWeather" class="weather-mini"></div>
+          </div>
+          <div class="modal__section">
+            <h3>Trail Map</h3>
+            <div id="modalMap" class="modal-map" role="application" aria-label="Trail map preview"></div>
+          </div>
+        </div>
+        <div class="modal__footer">
+          <button class="btn btn--primary btn--lg" id="modalStartTracking">Start Tracking</button>
+          <button class="btn btn--secondary btn--lg" id="modalGetLocation">Get My Location</button>
+          <button class="btn btn--ghost btn--lg" id="modalCloseBtn">Back to Trails</button>
+        </div>
+      </div>
+    </dialog>
+  </div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+  <script src="./js/storage.js"></script>
+  <script src="./js/trails.js"></script>
+  <script src="./js/ui.js"></script>
+  <script src="./js/filters.js"></script>
+  <script src="./js/map.js"></script>
+  <script src="./js/gps.js"></script>
+  <script src="./js/weather.js"></script>
+  <script src="./js/app.js"></script>
+</body>
+</html>

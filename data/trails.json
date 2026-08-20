@@ -1,0 +1,487 @@
+{
+  "trails": [
+    {
+      "id": "keokradong",
+      "name": "Keokradong",
+      "district": "Bandarban",
+      "division": "Chattogram",
+      "latitude": 21.9667,
+      "longitude": 92.4500,
+      "difficulty": "Moderate",
+      "distance": "8.4 km",
+      "estimatedTime": "4-5 hours",
+      "elevation": "986 m (3,235 ft)",
+      "description": "Keokradong is one of the highest peaks in Bangladesh, located in the Bandarban district. The trek offers stunning views of the surrounding hills, valleys, and on clear days, the Bay of Bengal. The trail passes through indigenous villages, dense forests, and rocky terrain.",
+      "bestSeason": "November to March",
+      "coordinates": [
+        [21.9600, 92.4400],
+        [21.9620, 92.4420],
+        [21.9640, 92.4450],
+        [21.9667, 92.4500]
+      ],
+      "image": "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=800&h=600&fit=crop",
+      "weatherLocation": {
+        "lat": 21.9667,
+        "lon": 92.4500
+      },
+      "landmarks": [
+        { "name": "Trail Start", "type": "start", "lat": 21.9600, "lon": 92.4400 },
+        { "name": "Ruma Bazaar", "type": "village", "lat": 21.9620, "lon": 92.4420 },
+        { "name": "Boga Lake View", "type": "viewpoint", "lat": 21.9640, "lon": 92.4450 },
+        { "name": "Keokradong Peak", "type": "destination", "lat": 21.9667, "lon": 92.4500 }
+      ]
+    },
+    {
+      "id": "tazing-dong",
+      "name": "Tazing Dong",
+      "district": "Bandarban",
+      "division": "Chattogram",
+      "latitude": 21.8833,
+      "longitude": 92.5167,
+      "difficulty": "Hard",
+      "distance": "12.5 km",
+      "estimatedTime": "6-8 hours",
+      "elevation": "1,052 m (3,451 ft)",
+      "description": "Tazing Dong (also known as Bijoy Mountain) is the highest peak in Bangladesh. The trek is challenging with steep ascents, rocky paths, and dense forest. It requires good physical fitness and proper preparation. The summit offers panoramic views of the Chittagong Hill Tracts.",
+      "bestSeason": "November to March",
+      "coordinates": [
+        [21.8900, 92.5000],
+        [21.8850, 92.5100],
+        [21.8833, 92.5167]
+      ],
+      "image": "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=800&h=600&fit=crop",
+      "weatherLocation": {
+        "lat": 21.8833,
+        "lon": 92.5167
+      },
+      "landmarks": [
+        { "name": "Trail Start", "type": "start", "lat": 21.8900, "lon": 92.5000 },
+        { "name": "Thanchi", "type": "village", "lat": 21.8850, "lon": 92.5100 },
+        { "name": "Tazing Dong Summit", "type": "destination", "lat": 21.8833, "lon": 92.5167 }
+      ]
+    },
+    {
+      "id": "boga-lake",
+      "name": "Boga Lake",
+      "district": "Bandarban",
+      "division": "Chattogram",
+      "latitude": 21.9833,
+      "longitude": 92.4500,
+      "difficulty": "Moderate",
+      "distance": "6.2 km",
+      "estimatedTime": "3-4 hours",
+      "elevation": "1,246 m (4,088 ft)",
+      "description": "Boga Lake (Bagakain Lake) is a natural deep freshwater lake at high altitude. The trek to Boga Lake is famous for its crystal-clear blue water, surrounding hills, and mystical legends. The lake area is considered sacred by local indigenous communities.",
+      "bestSeason": "October to April",
+      "coordinates": [
+        [21.9700, 92.4400],
+        [21.9750, 92.4450],
+        [21.9833, 92.4500]
+      ],
+      "image": "https://images.unsplash.com/photo-1433086966358-54859d0ed716?w=800&h=600&fit=crop",
+      "weatherLocation": {
+        "lat": 21.9833,
+        "lon": 92.4500
+      },
+      "landmarks": [
+        { "name": "Trail Start", "type": "start", "lat": 21.9700, "lon": 92.4400 },
+        { "name": "Ruma Bazaar", "type": "village", "lat": 21.9750, "lon": 92.4450 },
+        { "name": "Boga Lake", "type": "lake", "lat": 21.9833, "lon": 92.4500 }
+      ]
+    },
+    {
+      "id": "nafakhum",
+      "name": "Nafakhum Waterfall",
+      "district": "Bandarban",
+      "division": "Chattogram",
+      "latitude": 21.8000,
+      "longitude": 92.4000,
+      "difficulty": "Moderate",
+      "distance": "5.8 km",
+      "estimatedTime": "3-4 hours",
+      "elevation": "200 m (656 ft)",
+      "description": "Nafakhum is one of the largest waterfalls in Bangladesh by volume, located on the Sangu River. The trek involves walking through the river, rocky terrain, and lush forest. During monsoon, the waterfall is at its most spectacular.",
+      "bestSeason": "June to October",
+      "coordinates": [
+        [21.8100, 92.3900],
+        [21.8050, 92.3950],
+        [21.8000, 92.4000]
+      ],
+      "image": "https://images.pexels.com/photos/16710719/pexels-photo-16710719.jpeg?auto=compress&cs=tinysrgb&w=1200&h=800&fit=crop",
+      "weatherLocation": {
+        "lat": 21.8000,
+        "lon": 92.4000
+      },
+      "landmarks": [
+        { "name": "Trail Start", "type": "start", "lat": 21.8100, "lon": 92.3900 },
+        { "name": "Remakri", "type": "village", "lat": 21.8050, "lon": 92.3950 },
+        { "name": "Nafakhum Waterfall", "type": "waterfall", "lat": 21.8000, "lon": 92.4000 }
+      ]
+    },
+    {
+      "id": "amiakhum",
+      "name": "Amiakhum Waterfall",
+      "district": "Bandarban",
+      "division": "Chattogram",
+      "latitude": 21.7833,
+      "longitude": 92.3833,
+      "difficulty": "Hard",
+      "distance": "9.5 km",
+      "estimatedTime": "5-6 hours",
+      "elevation": "180 m (590 ft)",
+      "description": "Amiakhum is a remote and spectacular waterfall deep in the Bandarban hills. The trek is challenging, requiring river crossings, jungle navigation, and steep climbs. It's less visited due to its remote location, offering a true wilderness experience.",
+      "bestSeason": "June to October",
+      "coordinates": [
+        [21.7900, 92.3700],
+        [21.7850, 92.3780],
+        [21.7833, 92.3833]
+      ],
+      "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRBFCOPVX3XFGt2ocu43DDI37xv947aSAu1OaTlbpbgAQ&s",
+      "weatherLocation": {
+        "lat": 21.7833,
+        "lon": 92.3833
+      },
+      "landmarks": [
+        { "name": "Trail Start", "type": "start", "lat": 21.7900, "lon": 92.3700 },
+        { "name": "Jungle Camp", "type": "rest", "lat": 21.7850, "lon": 92.3780 },
+        { "name": "Amiakhum Waterfall", "type": "waterfall", "lat": 21.7833, "lon": 92.3833 }
+      ]
+    },
+    {
+      "id": "nilgiri",
+      "name": "Nilgiri",
+      "district": "Bandarban",
+      "division": "Chattogram",
+      "latitude": 22.0167,
+      "longitude": 92.3500,
+      "difficulty": "Easy",
+      "distance": "2.5 km",
+      "estimatedTime": "1-2 hours",
+      "elevation": "700 m (2,297 ft)",
+      "description": "Nilgiri is a popular tourist spot with a well-maintained road and resort. The short trek offers breathtaking views of clouds touching the hills, especially during monsoon and winter. It's accessible by vehicle and suitable for all fitness levels.",
+      "bestSeason": "Year-round (best Nov-Feb)",
+      "coordinates": [
+        [22.0100, 92.3550],
+        [22.0167, 92.3500]
+      ],
+      "image": "https://images.unsplash.com/photo-1504280390367-361c6d9f38f4?w=800&h=600&fit=crop",
+      "weatherLocation": {
+        "lat": 22.0167,
+        "lon": 92.3500
+      },
+      "landmarks": [
+        { "name": "Nilgiri Resort", "type": "start", "lat": 22.0100, "lon": 92.3550 },
+        { "name": "Nilgiri Viewpoint", "type": "viewpoint", "lat": 22.0167, "lon": 92.3500 }
+      ]
+    },
+    {
+      "id": "sajek-valley",
+      "name": "Sajek Valley",
+      "district": "Rangamati",
+      "division": "Chattogram",
+      "latitude": 22.3333,
+      "longitude": 92.5333,
+      "difficulty": "Easy",
+      "distance": "4.0 km",
+      "estimatedTime": "2-3 hours",
+      "elevation": "600 m (1,969 ft)",
+      "description": "Sajek Valley is known as the 'Queen of Hills' and 'Roof of Rangamati'. The valley offers rolling hills, cloud-covered landscapes, and indigenous culture. The trails are relatively easy and well-marked, making it perfect for beginners.",
+      "bestSeason": "October to March",
+      "coordinates": [
+        [22.3200, 92.5200],
+        [22.3300, 92.5300],
+        [22.3333, 92.5333]
+      ],
+      "image": "https://images.unsplash.com/photo-1506929562872-bb421503ef21?w=800&h=600&fit=crop",
+      "weatherLocation": {
+        "lat": 22.3333,
+        "lon": 92.5333
+      },
+      "landmarks": [
+        { "name": "Sajek Entrance", "type": "start", "lat": 22.3200, "lon": 92.5200 },
+        { "name": "Konglak Hill", "type": "viewpoint", "lat": 22.3300, "lon": 92.5300 },
+        { "name": "Sajek Valley Center", "type": "destination", "lat": 22.3333, "lon": 92.5333 }
+      ]
+    },
+    {
+      "id": "alutila",
+      "name": "Alutila Cave",
+      "district": "Khagrachari",
+      "division": "Chattogram",
+      "latitude": 23.1167,
+      "longitude": 91.9833,
+      "difficulty": "Easy",
+      "distance": "1.5 km",
+      "estimatedTime": "1-2 hours",
+      "elevation": "100 m (328 ft)",
+      "description": "Alutila (or Alutila Cave) is a natural cave system in Khagrachari. The trek involves a short hike through hilly terrain to reach the cave entrance. Inside, there's a natural tunnel with a stream flowing through. It's a unique geological attraction.",
+      "bestSeason": "October to April",
+      "coordinates": [
+        [23.1100, 91.9900],
+        [23.1167, 91.9833]
+      ],
+      "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQoelp_5SCNEo77O-cuait6E4WNkoPcjZQxut7M-nah6w&s=10",
+      "weatherLocation": {
+        "lat": 23.1167,
+        "lon": 91.9833
+      },
+      "landmarks": [
+        { "name": "Trail Start", "type": "start", "lat": 23.1100, "lon": 91.9900 },
+        { "name": "Alutila Cave Entrance", "type": "destination", "lat": 23.1167, "lon": 91.9833 }
+      ]
+    },
+    {
+      "id": "mayung-kopal",
+      "name": "Mayung Kopal",
+      "district": "Khagrachari",
+      "division": "Chattogram",
+      "latitude": 23.1500,
+      "longitude": 91.9000,
+      "difficulty": "Moderate",
+      "distance": "4.0 km",
+      "estimatedTime": "2-3 hours",
+      "elevation": "250 m (820 ft)",
+      "description": "Mayung Kopal is a scenic hilltop destination in Khagrachari offering panoramic views of the surrounding hill tracts. The trek passes through tribal villages, bamboo forests, and rolling hills. At the summit, visitors can enjoy breathtaking sunrise and sunset views over the Chittagong Hill Tracts.",
+      "bestSeason": "October to April",
+      "coordinates": [
+        [23.1400, 91.9100],
+        [23.1450, 91.9050],
+        [23.1500, 91.9000]
+      ],
+      "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT9LdXkRAywM2_Oh_ijjv2KimNjW27Ume7r3LTJrJpELg&s=10",
+      "weatherLocation": {
+        "lat": 23.1500,
+        "lon": 91.9000
+      },
+      "landmarks": [
+        { "name": "Trail Start", "type": "start", "lat": 23.1400, "lon": 91.9100 },
+        { "name": "Tribal Village", "type": "village", "lat": 23.1450, "lon": 91.9050 },
+        { "name": "Mayung Kopal Summit", "type": "viewpoint", "lat": 23.1500, "lon": 91.9000 }
+      ]
+    },
+    {
+      "id": "risang-waterfall-khagrachari",
+      "name": "Risang Waterfall",
+      "district": "Khagrachari",
+      "division": "Chattogram",
+      "latitude": 23.1800,
+      "longitude": 91.9200,
+      "difficulty": "Moderate",
+      "distance": "4.5 km",
+      "estimatedTime": "2-3 hours",
+      "elevation": "200 m (656 ft)",
+      "description": "Risang Waterfall is a beautiful waterfall in the Khagrachari region. The trek takes you through indigenous Tripura villages and lush forest paths. The waterfall cascades down rocky cliffs creating a natural pool at the base, perfect for a refreshing dip during the monsoon season.",
+      "bestSeason": "June to October",
+      "coordinates": [
+        [23.1700, 91.9100],
+        [23.1750, 91.9150],
+        [23.1800, 91.9200]
+      ],
+      "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSYJBIJEUNlK86kn-k5xsD7m6Jx3iCwNRFpsLSotaeVo5XezY_Ml1BVme4&s=10",
+      "weatherLocation": {
+        "lat": 23.1800,
+        "lon": 91.9200
+      },
+      "landmarks": [
+        { "name": "Trail Start", "type": "start", "lat": 23.1700, "lon": 91.9100 },
+        { "name": "Tripura Village", "type": "village", "lat": 23.1750, "lon": 91.9150 },
+        { "name": "Risang Waterfall", "type": "waterfall", "lat": 23.1800, "lon": 91.9200 }
+      ]
+    },
+    {
+      "id": "debotakhum",
+      "name": "Debotakhum",
+      "district": "Bandarban",
+      "division": "Chattogram",
+      "latitude": 21.9333,
+      "longitude": 92.4167,
+      "difficulty": "Hard",
+      "distance": "11.0 km",
+      "estimatedTime": "6-7 hours",
+      "elevation": "300 m (984 ft)",
+      "description": "Debotakhum is a remote and challenging trek in the Bandarban region. The trail passes through dense forests, multiple river crossings, and steep ascents. It's recommended only for experienced trekkers with local guides.",
+      "bestSeason": "November to March",
+      "coordinates": [
+        [21.9400, 92.4000],
+        [21.9350, 92.4100],
+        [21.9333, 92.4167]
+      ],
+      "image": "https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?w=800&h=600&fit=crop",
+      "weatherLocation": {
+        "lat": 21.9333,
+        "lon": 92.4167
+      },
+      "landmarks": [
+        { "name": "Trail Start", "type": "start", "lat": 21.9400, "lon": 92.4000 },
+        { "name": "River Crossing", "type": "danger", "lat": 21.9350, "lon": 92.4100 },
+        { "name": "Debotakhum", "type": "destination", "lat": 21.9333, "lon": 92.4167 }
+      ]
+    },
+    {
+      "id": "chimbuk",
+      "name": "Chimbuk Hill",
+      "district": "Bandarban",
+      "division": "Chattogram",
+      "latitude": 22.0833,
+      "longitude": 92.3000,
+      "difficulty": "Easy",
+      "distance": "3.0 km",
+      "estimatedTime": "1.5-2 hours",
+      "elevation": "732 m (2,402 ft)",
+      "description": "Chimbuk Hill is the third highest peak in Bangladesh and easily accessible by road. The drive up the winding hill roads is an attraction itself. At the top, there's a viewpoint offering panoramic views of the surrounding hills and valleys.",
+      "bestSeason": "Year-round",
+      "coordinates": [
+        [22.0750, 92.3050],
+        [22.0833, 92.3000]
+      ],
+      "image": "https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=800&h=600&fit=crop",
+      "weatherLocation": {
+        "lat": 22.0833,
+        "lon": 92.3000
+      },
+      "landmarks": [
+        { "name": "Chimbuk Base", "type": "start", "lat": 22.0750, "lon": 92.3050 },
+        { "name": "Chimbuk Viewpoint", "type": "viewpoint", "lat": 22.0833, "lon": 92.3000 }
+      ]
+    },
+    {
+      "id": "andharmanik",
+      "name": "Andharmanik Waterfall",
+      "district": "Bandarban",
+      "division": "Chattogram",
+      "latitude": 22.0000,
+      "longitude": 92.3833,
+      "difficulty": "Moderate",
+      "distance": "4.5 km",
+      "estimatedTime": "2-3 hours",
+      "elevation": "150 m (492 ft)",
+      "description": "Andharmanik is a beautiful waterfall near the Sangu River. The trek is moderate with some rocky sections and river walking. It's a popular day trip from Bandarban town and offers a refreshing natural pool at the base of the falls.",
+      "bestSeason": "June to October",
+      "coordinates": [
+        [22.0100, 92.3750],
+        [22.0050, 92.3800],
+        [22.0000, 92.3833]
+      ],
+      "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT0xFhkhGlhnsmjN06DEL7nDaOvNJQ_JLcdpXJGGpPYgg&s=10",
+      "weatherLocation": {
+        "lat": 22.0000,
+        "lon": 92.3833
+      },
+      "landmarks": [
+        { "name": "Trail Start", "type": "start", "lat": 22.0100, "lon": 92.3750 },
+        { "name": "River Section", "type": "rest", "lat": 22.0050, "lon": 92.3800 },
+        { "name": "Andharmanik Falls", "type": "waterfall", "lat": 22.0000, "lon": 92.3833 }
+      ]
+    },
+    {
+      "id": "ham-ham",
+      "name": "Ham Ham Waterfall",
+      "district": "Moulvibazar",
+      "division": "Sylhet",
+      "latitude": 24.2167,
+      "longitude": 91.7333,
+      "difficulty": "Moderate",
+      "distance": "7.0 km",
+      "estimatedTime": "4-5 hours",
+      "elevation": "180 m (590 ft)",
+      "description": "Ham Ham Waterfall is located in the Rajkandi Reserve Forest in Moulvibazar. The trek passes through tea gardens, forest trails, and streams. It's a popular destination from Sreemangal and offers a beautiful cascading waterfall.",
+      "bestSeason": "June to October",
+      "coordinates": [
+        [24.2200, 91.7200],
+        [24.2180, 91.7280],
+        [24.2167, 91.7333]
+      ],
+      "image": "https://images.unsplash.com/photo-1518837695005-2083093ee35b?w=800&h=600&fit=crop",
+      "weatherLocation": {
+        "lat": 24.2167,
+        "lon": 91.7333
+      },
+      "landmarks": [
+        { "name": "Trail Start", "type": "start", "lat": 24.2200, "lon": 91.7200 },
+        { "name": "Tea Garden", "type": "rest", "lat": 24.2180, "lon": 91.7280 },
+        { "name": "Ham Ham Waterfall", "type": "waterfall", "lat": 24.2167, "lon": 91.7333 }
+      ]
+    },
+    {
+      "id": "madhabkunda",
+      "name": "Madhabkunda Waterfall",
+      "district": "Moulvibazar",
+      "division": "Sylhet",
+      "latitude": 24.6333,
+      "longitude": 92.2167,
+      "difficulty": "Easy",
+      "distance": "1.2 km",
+      "estimatedTime": "1 hour",
+      "elevation": "200 m (656 ft)",
+      "description": "Madhabkunda is the largest waterfall in Bangladesh, located in the Barlekha Upazila of Moulvibazar. It's easily accessible and a popular picnic spot. The waterfall drops from a height of about 200 feet creating a spectacular sight.",
+      "bestSeason": "June to October",
+      "coordinates": [
+        [24.6350, 92.2180],
+        [24.6333, 92.2167]
+      ],
+      "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTW5fYS9FMW8EBV2Mnazu3SiYFN9lAGgEuKeK2W9SfKMQ&s=10",
+      "weatherLocation": {
+        "lat": 24.6333,
+        "lon": 92.2167
+      },
+      "landmarks": [
+        { "name": "Parking Area", "type": "start", "lat": 24.6350, "lon": 92.2180 },
+        { "name": "Madhabkunda Falls", "type": "waterfall", "lat": 24.6333, "lon": 92.2167 }
+      ]
+    },
+    {
+      "id": "lawachara",
+      "name": "Lawachara National Park",
+      "district": "Moulvibazar",
+      "division": "Sylhet",
+      "latitude": 24.3167,
+      "longitude": 91.7833,
+      "difficulty": "Easy",
+      "distance": "5.5 km",
+      "estimatedTime": "2-3 hours",
+      "elevation": "50 m (164 ft)",
+      "description": "Lawachara National Park is a tropical rainforest in Sreemangal, famous for its biodiversity including hoolock gibbons, various bird species, and diverse flora. The park has well-marked trails suitable for easy trekking and wildlife observation.",
+      "bestSeason": "October to March",
+      "coordinates": [
+        [24.3200, 91.7800],
+        [24.3167, 91.7833]
+      ],
+      "image": "https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=800&h=600&fit=crop",
+      "weatherLocation": {
+        "lat": 24.3167,
+        "lon": 91.7833
+      },
+      "landmarks": [
+        { "name": "Park Entrance", "type": "start", "lat": 24.3200, "lon": 91.7800 },
+        { "name": "Lawachara Forest", "type": "destination", "lat": 24.3167, "lon": 91.7833 }
+      ]
+    },
+    {
+      "id": "keane-bridge",
+      "name": "Sylhet Hills Trail",
+      "district": "Sylhet",
+      "division": "Sylhet",
+      "latitude": 24.8949,
+      "longitude": 91.8687,
+      "difficulty": "Easy",
+      "distance": "3.5 km",
+      "estimatedTime": "2 hours",
+      "elevation": "30 m (98 ft)",
+      "description": "The Sylhet Hills Trail explores the rolling tea garden hills around Sylhet city. This easy trail offers beautiful views of tea estates, small hills, and the Surma River. Perfect for a relaxed day hike with cultural experiences.",
+      "bestSeason": "October to March",
+      "coordinates": [
+        [24.8950, 91.8700],
+        [24.8949, 91.8687]
+      ],
+      "image": "https://images.unsplash.com/photo-1506929562872-bb421503ef21?w=800&h=600&fit=crop",
+      "weatherLocation": {
+        "lat": 24.8949,
+        "lon": 91.8687
+      },
+      "landmarks": [
+        { "name": "Trail Start", "type": "start", "lat": 24.8950, "lon": 91.8700 },
+        { "name": "Tea Garden Viewpoint", "type": "viewpoint", "lat": 24.8949, "lon": 91.8687 }
+      ]
+    }
+  ]
+}
